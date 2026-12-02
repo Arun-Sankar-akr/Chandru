@@ -1,0 +1,355 @@
+/* New hero: two arch windows on a blush sky. Place in src/hero.css */
+.hx {
+    --px: 0;
+    --py: 0;
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(180deg, #ffdbe6 0%, #ffe9f0 55%, var(--bg, #fff5f8) 100%);
+}
+
+.hx-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hx-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.7;
+    transition: transform 0.8s ease-out;
+}
+
+.hx-blob.b1 {
+    width: 46vmax;
+    height: 46vmax;
+    left: -12vmax;
+    top: -14vmax;
+    background: #ffc2d6;
+    transform: translate(calc(var(--px) * 24px), calc(var(--py) * 18px));
+}
+
+.hx-blob.b2 {
+    width: 40vmax;
+    height: 40vmax;
+    right: -12vmax;
+    top: 18%;
+    background: #ffd9e4;
+    transform: translate(calc(var(--px) * -30px), calc(var(--py) * -20px));
+}
+
+.hx-blob.b3 {
+    width: 30vmax;
+    height: 30vmax;
+    left: 30%;
+    bottom: -14vmax;
+    background: #fbe3b8;
+    opacity: 0.5;
+}
+
+.hx-petal {
+    position: absolute;
+    top: -6%;
+    border-radius: 150% 0 150% 0;
+    opacity: 0.85;
+    background: radial-gradient(circle at 30% 30%, #fff, #f7a8c0);
+    animation: hxFall linear infinite;
+}
+
+.hx-petal.h1 {
+    background: radial-gradient(circle at 30% 30%, #fff, #ffc8d8);
+}
+
+.hx-petal.h2 {
+    background: radial-gradient(circle at 30% 30%, #fff6dc, #f1c675);
+}
+
+@keyframes hxFall {
+    0% {
+        transform: translate3d(0, -8vh, 0) rotate(0);
+    }
+
+    50% {
+        transform: translate3d(var(--sway), 55vh, 0) rotate(180deg);
+    }
+
+    100% {
+        transform: translate3d(calc(var(--sway) * -1), 112vh, 0) rotate(360deg);
+    }
+}
+
+.hx-in {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 560px) 1fr;
+    grid-template-areas: "l mid r";
+    align-items: center;
+    justify-items: center;
+    column-gap: 3vw;
+    padding: 3svh 3vw;
+}
+
+.hx-mid {
+    grid-area: mid;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+}
+
+.hx-top,
+.hx-rest {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hx-top>p,
+.hx-rest>p {
+    margin: 0;
+}
+
+.hx .ta {
+    font-size: 1.05rem;
+}
+
+.hx .lbl {
+    margin-bottom: 10px;
+}
+
+/* arch windows: tall, filling the screen height */
+.hx-arch {
+    --w: min(27vw, 62svh);
+    width: var(--w);
+    margin: 0;
+}
+
+.hx-arch.l {
+    grid-area: l;
+    margin-top: 9svh;
+}
+
+.hx-arch.r {
+    grid-area: r;
+    margin-bottom: 9svh;
+}
+
+.hx-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 18px 18px;
+    border: 6px solid #fff;
+    background: #fff;
+    box-shadow: 0 26px 60px rgba(228, 102, 139, 0.3);
+    transition: transform 0.6s ease-out;
+}
+
+.hx-arch.l .hx-frame {
+    transform: translate(calc(var(--px) * 10px), calc(var(--py) * 8px));
+}
+
+.hx-arch.r .hx-frame {
+    transform: translate(calc(var(--px) * 16px), calc(var(--py) * 12px));
+}
+
+.hx-frame::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 1.5px solid rgba(201, 150, 47, 0.55);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.hx-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: inherit;
+}
+
+.hx-heart {
+    width: 46px;
+    height: 46px;
+    margin: 4px 0 8px;
+    display: grid;
+    place-items: center;
+    font-style: normal;
+    font-size: 1.3rem;
+    color: var(--rose-d, #c2416a);
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 8px 22px rgba(228, 102, 139, 0.4);
+}
+
+.go .hx-heart.hx-z {
+    animation: hxRise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d) forwards, beat 1.5s 2s ease-in-out infinite;
+}
+
+/* text */
+.hx-names {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.16em;
+    margin: 4px 0 0;
+    font-family: var(--script, cursive);
+    font-weight: 400;
+    line-height: 1.1;
+    font-size: clamp(2.6rem, min(5.4vw, 10svh), 5.6rem);
+    color: var(--rose-d, #c2416a);
+    white-space: nowrap;
+}
+
+.hx-names em {
+    font-style: normal;
+    font-size: 0.5em;
+    color: var(--gold, #c9962f);
+}
+
+.hx-date {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink, #5b2a3c);
+}
+
+.hx .sub {
+    max-width: 420px;
+    margin-top: 4px;
+}
+
+.hx-cue {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--rose-d, #c2416a);
+    text-decoration: none;
+    font-style: italic;
+}
+
+.hx-cue i {
+    width: 2px;
+    height: 28px;
+    background: linear-gradient(var(--rose, #e4668b), transparent);
+    animation: cue 1.8s ease-in-out infinite;
+}
+
+/* entrance */
+.hx-z {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.go .hx-z {
+    animation: hxRise 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) forwards;
+}
+
+.go .hx-arch {
+    animation-name: hxArch;
+    animation-duration: 1.3s;
+}
+
+@keyframes hxRise {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes hxArch {
+    from {
+        opacity: 0;
+        transform: translateY(80px) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .hx-mid {
+        display: contents;
+    }
+
+    .hx-top {
+        grid-area: top;
+    }
+
+    .hx-rest {
+        grid-area: rest;
+    }
+
+    .hx-in {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "top top" "l r" "rest rest";
+        align-content: center;
+        align-items: start;
+        row-gap: 3svh;
+        column-gap: 5vw;
+        padding: 4svh 5vw 3svh;
+    }
+
+    .hx-arch {
+        --w: min(41vw, 28svh);
+    }
+
+    .hx-arch.l {
+        margin-top: 3svh;
+        justify-self: end;
+    }
+
+    .hx-arch.r {
+        margin-bottom: 0;
+        justify-self: start;
+    }
+
+    .hx-names {
+        font-size: clamp(2.6rem, 12vw, 4.4rem);
+    }
+
+    .hx-heart {
+        width: 38px;
+        height: 38px;
+        font-size: 1.1rem;
+        margin: 0 0 4px;
+    }
+
+    .hx .orn {
+        display: none;
+    }
+
+    .hx-date {
+        font-size: 1.3rem;
+    }
+
+    .hx .sub {
+        font-size: 0.95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hx-z {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .hx-petal {
+        display: none;
+    }
+}

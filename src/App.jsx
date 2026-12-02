@@ -13,6 +13,7 @@ import Countdown from "./components/Countdown.jsx";
 import Share from "./components/Share.jsx";
 import Footer from "./components/Footer.jsx";
 import Done from "./components/Done.jsx";
+import CursorFX from "./components/CursorFX.jsx";
 import { startMotion, enableGyro } from "./motion.js";
 import Whishes from "./components/Wishes.jsx"
 
@@ -28,6 +29,7 @@ export default function App() {
 
   return (
     <>
+      <CursorFX />
       <Splash open={open} onOpen={() => { enableGyro(); setOpen(true); }} />
       <Nav open={open} />
       <Hero open={open} />

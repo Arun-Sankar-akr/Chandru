@@ -21,6 +21,6 @@ export const wedding = {
   ],
   venue: {
     name: "Venue details will be shared soon.",
-    mapUrl: "https://maps.app.goo.gl/3QpQFGC3FcoNd6F59", // paste a Google Maps link later to show a "View on map" button
+    mapUrl: "https://www.google.com/maps/place/Meenakshi+Kalyana+Mandabam(marriage+Hall)/@10.9626256,78.439848,21z/data=!4m6!3m5!1s0x3baa4f9811bdbc61:0x8898cbbb857a20bc!8m2!3d10.9626076!4d78.4402451!16s%2Fg%2F11c6_x7bth?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D", // paste a Google Maps link later to show a "View on map" button
   },
 };
